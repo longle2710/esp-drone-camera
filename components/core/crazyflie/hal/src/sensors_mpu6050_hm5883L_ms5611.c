@@ -83,7 +83,11 @@
 // #define SENSORS_ENABLE_PRESSURE_MS5611
 //#define SENSORS_ENABLE_RANGE_VL53L0X
 #define SENSORS_ENABLE_RANGE_VL53L1X
+#ifdef CONFIG_ENABLE_FLOW_DECK
+/* Disabled automatically with octal PSRAM (e.g. XIAO ESP32S3 Sense camera
+ * build): the default flow-deck SPI pins 34-37 are the PSRAM bus there. */
 #define SENSORS_ENABLE_FLOW_PMW3901
+#endif
 
 #define SENSORS_GYRO_FS_CFG MPU6050_GYRO_FS_2000
 #define SENSORS_DEG_PER_LSB_CFG MPU6050_DEG_PER_LSB_2000
@@ -172,9 +176,8 @@ static bool isVl53l1xPresent = false;
 #ifdef SENSORS_ENABLE_RANGE_VL53L0X
 static bool isVl53l0xPresent = false;
 #endif
-#ifdef SENSORS_ENABLE_FLOW_PMW3901
+/* Always defined: the param table below reports it even without a flow deck */
 static bool isPmw3901Present = false;
-#endif
 static bool isMpu6050TestPassed = false;
 #ifdef SENSORS_ENABLE_MAG_HM5883L
 static bool isHmc5883lTestPassed = false;

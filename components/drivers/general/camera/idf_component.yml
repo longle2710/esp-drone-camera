@@ -1,0 +1,8 @@
+## IDF Component Manager manifest for the drone camera component.
+## esp32-camera < 2.2 still uses the legacy I2C driver for SCCB on IDF < 5.4,
+## which is required here because the camera shares I2C1 with the drone's
+## legacy i2c_drv (see camera_setup.c).
+dependencies:
+  espressif/esp32-camera: ">=2.0.15,<2.2.0"
+  idf:
+    version: ">=5.0"

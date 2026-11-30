@@ -133,6 +133,14 @@ menu "ESPDrone Config"
     endmenu
 
     menu "sensors config"
+        config ENABLE_FLOW_DECK
+            bool "Probe the PMW3901 flow deck on the SPI pins"
+            default y
+            depends on !SPIRAM_MODE_OCT
+            help
+                Initialises SPI on SPI_PIN_* at boot to look for a flow deck.
+                Unavailable with octal PSRAM (ESP32-S3 GPIO 33-37 belong to
+                the PSRAM bus), e.g. the XIAO ESP32S3 Sense camera build.
         config I2C0_PIN_SDA
             int "I2C0_PIN_SDA GPIO number"
             range 0 34 if TARGET_ESPLANE_V1

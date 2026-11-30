@@ -27,6 +27,7 @@ For more information, please check the sections below:
 4. APP Control
 5. cfclient Supported, refer https://github.com/leeebo/crazyflie-clients-python
 6. ESP-BOX3 Joystick Control (through esp-now)
+7. Camera MJPEG streaming on XIAO ESP32S3 Sense (`http://192.168.43.42:81/stream.jpg`), see [docs/camera_stream.md](docs/camera_stream.md)
 
 Note: to implement Height-hold/Position-hold mode, extension boards are needed. For more information, see Hardware Reference. 
 
@@ -38,6 +39,8 @@ Additional third party copyrighted code is included under the following licenses
 | :---:  | :---: | :---: |:---: |
 | core/crazyflie | GPL3.0  |[Crazyflie](https://github.com/bitcraze/crazyflie-firmware/tree/2021.01) |tag_2021_01 b448553|
 | lib/dsp_lib |  | [esp32-lin](https://github.com/whyengineer/esp32-lin/tree/master/components/dsp_lib) |6fa39f4c|
+| drivers/general/camera | GPL3.0 | [espdrone-nh](https://github.com/NelsenEW/espdrone-nh) (camera_setup.c, http.c) | 9c44e3b |
+| esp32-camera (managed component) | Apache-2.0 | [esp32-camera](https://github.com/espressif/esp32-camera) | ^2.0.15 |
 
 ### Support Policy
 

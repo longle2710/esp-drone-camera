@@ -50,6 +50,8 @@
 //#include "uart1.h"
 //#include "uart2.h"
 #include "wifi_esp32.h"
+#include "camera_setup.h"
+#include "camera_http.h"
 #include "comm.h"
 #include "stabilizer.h"
 #include "commander.h"
@@ -135,6 +137,15 @@ void systemInit(void)
               *((int*)(MCU_ID_ADDRESS+0)), *((short*)(MCU_FLASH_SIZE_ADDRESS)));*/
 
   configblockInit();
+#ifdef CONFIG_DRONE_CAMERA_ENABLE
+  /* After configblockInit() so the shared I2C1 bus is already installed */
+  if (cameraInit() == ESP_OK) {
+    /* Wi-Fi AP is already up (wifiInit() runs before systemInit()) */
+    cameraHttpStart();
+  } else {
+    DEBUG_PRINT_LOCAL("camera init failed, continuing without video");
+  }
+#endif
   //storageInit();
   workerInit();
   adcInit();
@@ -160,6 +171,10 @@ bool systemTest()
   pass &= workerTest();
   DEBUG_PRINTI("workerTest = %d", pass);
   pass &= buzzerTest();
+#ifdef CONFIG_DRONE_CAMERA_ENABLE
+  /* Informational only: a missing camera must not ground the drone */
+  DEBUG_PRINTI("cameraTest = %d", cameraTest());
+#endif
   return pass;
 }
 
